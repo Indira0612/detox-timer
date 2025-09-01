@@ -4,51 +4,51 @@
 
 @layer base {
   :root {
-    --background: 100 20% 96%; /* Light Sage */
-    --foreground: 25 15% 20%;  /* Dark Taupe */
-    --card: 100 20% 92%;
-    --card-foreground: 25 15% 20%;
-    --popover: 100 20% 96%;
-    --popover-foreground: 25 15% 20%;
-    --primary: 110 25% 55%; /* Medium Sage */
-    --primary-foreground: 110 20% 98%;
-    --secondary: 30 20% 88%;
-    --secondary-foreground: 25 15% 20%;
-    --muted: 30 20% 92%;
-    --muted-foreground: 25 10% 45%;
-    --accent: 30 35% 70%; /* Warm Taupe */
-    --accent-foreground: 30 15% 20%;
+    --background: 88 12% 95%; /* Dusty Sage Lightest */
+    --foreground: 90 8% 25%;  /* Dusty Sage Darkest */
+    --card: 88 12% 92%;
+    --card-foreground: 90 8% 25%;
+    --popover: 88 12% 95%;
+    --popover-foreground: 90 8% 25%;
+    --primary: 90 20% 55%; /* Dusty Sage Green */
+    --primary-foreground: 90 15% 98%;
+    --secondary: 90 10% 88%;
+    --secondary-foreground: 90 8% 25%;
+    --muted: 90 10% 92%;
+    --muted-foreground: 90 5% 45%;
+    --accent: 90 15% 75%; /* Lighter Sage Accent */
+    --accent-foreground: 90 8% 25%;
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 100 20% 88%;
-    --input: 30 20% 90%;
-    --ring: 110 25% 55%;
+    --border: 90 12% 88%;
+    --input: 90 10% 90%;
+    --ring: 90 20% 55%;
     --radius: 0.8rem;
-    --chart-1: 110 25% 55%;
-    --chart-2: 30 35% 70%;
+    --chart-1: 90 20% 55%;
+    --chart-2: 90 15% 75%;
   }
   .dark {
-    --background: 25 10% 10%;
-    --foreground: 100 10% 92%;
-    --card: 25 10% 15%;
-    --card-foreground: 100 10% 92%;
-    --popover: 25 10% 10%;
-    --popover-foreground: 100 10% 92%;
-    --primary: 110 25% 55%;
-    --primary-foreground: 110 20% 5%;
-    --secondary: 30 10% 20%;
-    --secondary-foreground: 100 10% 92%;
-    --muted: 30 10% 20%;
-    --muted-foreground: 100 10% 65%;
-    --accent: 30 35% 70%;
-    --accent-foreground: 30 15% 15%;
+    --background: 90 8% 10%;
+    --foreground: 90 10% 92%;
+    --card: 90 8% 15%;
+    --card-foreground: 90 10% 92%;
+    --popover: 90 8% 10%;
+    --popover-foreground: 90 10% 92%;
+    --primary: 90 20% 55%;
+    --primary-foreground: 90 15% 5%;
+    --secondary: 90 10% 20%;
+    --secondary-foreground: 90 10% 92%;
+    --muted: 90 10% 20%;
+    --muted-foreground: 90 10% 65%;
+    --accent: 90 15% 75%;
+    --accent-foreground: 90 8% 15%;
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 30 10% 25%;
-    --input: 30 10% 25%;
-    --ring: 110 25% 55%;
-    --chart-1: 110 25% 55%;
-    --chart-2: 30 35% 70%;
+    --border: 90 10% 25%;
+    --input: 90 10% 25%;
+    --ring: 90 20% 55%;
+    --chart-1: 90 20% 55%;
+    --chart-2: 90 15% 75%;
   }
 }
 

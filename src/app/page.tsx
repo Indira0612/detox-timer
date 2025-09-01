@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Settings, Ban, Bell, Smartphone, TrendingUp, Trophy } from 'lucide-react';
+import { Settings, Ban, Bell, Smartphone, TrendingUp, Trophy, Star, Coffee, Film } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -9,6 +9,7 @@ import { Timer } from '@/components/focus-flow/timer';
 import { SettingsDialog } from '@/components/focus-flow/settings-dialog';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { FocusChart } from '@/components/focus-flow/focus-chart';
+import { Progress } from '@/components/ui/progress';
 
 
 export default function Home() {
@@ -17,6 +18,14 @@ export default function Home() {
   const [reminderTime, setReminderTime] = useState('09:00');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [focusSessions, setFocusSessions] = useState(3);
+  const totalSessionsForReward = 5;
+
+  const rewards = [
+    { name: '15-Minute Break', icon: Coffee, sessions: 1 },
+    { name: 'Watch a Video', icon: Film, sessions: 3 },
+    { name: 'Super Focus Badge', icon: Star, sessions: 5 },
+  ];
 
   useEffect(() => {
     setIsMounted(true);
@@ -129,11 +138,55 @@ export default function Home() {
                     <FocusChart />
                 </TabsContent>
                 <TabsContent value="rewards" className="mt-4">
-                    <div className="flex flex-col items-center justify-center text-center p-8 bg-card/50 rounded-lg">
-                        <Trophy className="w-12 h-12 text-accent mb-4" />
-                        <h3 className="text-lg font-semibold">Unlock Your First Reward!</h3>
-                        <p className="text-sm text-muted-foreground">Complete a focus session to earn your first badge.</p>
-                    </div>
+                  <Card className="bg-card/50">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Trophy className="w-6 h-6 text-accent" />
+                        Your Rewards
+                      </CardTitle>
+                      <CardDescription>Complete focus sessions to unlock rewards.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                       <div className="space-y-1">
+                          <p className="text-sm font-medium text-muted-foreground">
+                            Next reward: {focusSessions}/{totalSessionsForReward} sessions completed
+                          </p>
+                          <Progress value={(focusSessions / totalSessionsForReward) * 100} className="h-2" />
+                        </div>
+                      <div className="grid gap-4">
+                        {rewards.map((reward) => (
+                          <div
+                            key={reward.name}
+                            className={`flex items-center gap-4 p-3 rounded-lg transition-colors ${
+                              focusSessions >= reward.sessions
+                                ? 'bg-primary/10 text-primary-foreground'
+                                : 'bg-muted/50 text-muted-foreground'
+                            }`}
+                          >
+                            <reward.icon className={`w-8 h-8 p-1.5 rounded-full ${
+                              focusSessions >= reward.sessions
+                                ? 'bg-primary text-primary-foreground'
+                                : 'bg-muted-foreground/20'
+                            }`} />
+                            <div className="flex-1">
+                              <p className="font-semibold">{reward.name}</p>
+                              <p className="text-xs">
+                                {focusSessions >= reward.sessions
+                                  ? 'Unlocked!'
+                                  : `Complete ${reward.sessions} session(s)`}
+                              </p>
+                            </div>
+                            {focusSessions >= reward.sessions && (
+                              <div className="flex items-center gap-1 text-sm font-semibold text-primary">
+                                <Star className="w-4 h-4 fill-primary" />
+                                Claimed
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
                 </TabsContent>
               </Tabs>
             </CardContent>
