@@ -26,17 +26,23 @@ export function Timer({ initialMinutes }: TimerProps) {
   }, []);
 
   useEffect(() => {
+    const newTotalSeconds = initialMinutes * 60;
     if (!isActive) { // Only reset if timer is not active
-        const newTotalSeconds = initialMinutes * 60;
         setTotalSeconds(newTotalSeconds);
         setSecondsLeft(newTotalSeconds);
+    } else {
+        // If timer is active and duration is changed, update totalSeconds
+        // and adjust secondsLeft proportionally.
+        const progress = secondsLeft / totalSeconds;
+        setTotalSeconds(newTotalSeconds);
+        setSecondsLeft(Math.round(newTotalSeconds * progress));
     }
-  }, [initialMinutes, isActive]);
+  }, [initialMinutes]);
 
   const showNotification = useCallback(() => {
     if (notificationPermission.current === 'granted') {
       new Notification('FocusFlow', {
-        body: 'Your detox session has ended. Well done!',
+        body: 'Your focus session has ended. Well done!',
       });
     }
   }, []);
@@ -48,12 +54,22 @@ export function Timer({ initialMinutes }: TimerProps) {
       interval = setInterval(() => {
         setSecondsLeft((prev) => prev - 1);
       }, 1000);
-    } else if (secondsLeft === 0 && isActive) {
+    } else if (secondsLeft <= 0 && isActive) {
       showNotification();
       setIsActive(false);
+      // Ensure secondsLeft doesn't go negative and stops at 0
+      setSecondsLeft(0);
     }
 
-    document.title = `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')} - FocusFlow`;
+    const hours = Math.floor(secondsLeft / 3600);
+    const minutes = Math.floor((secondsLeft % 3600) / 60);
+    const seconds = secondsLeft % 60;
+
+    if (hours > 0) {
+        document.title = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} - FocusFlow`;
+    } else {
+        document.title = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} - FocusFlow`;
+    }
 
     return () => {
       if (interval) {
@@ -63,7 +79,7 @@ export function Timer({ initialMinutes }: TimerProps) {
   }, [isActive, secondsLeft, showNotification]);
 
   const toggleTimer = useCallback(() => {
-    if (secondsLeft === 0) {
+    if (secondsLeft <= 0) {
       setSecondsLeft(totalSeconds);
     }
     setIsActive(!isActive);
@@ -85,17 +101,25 @@ export function Timer({ initialMinutes }: TimerProps) {
     return () => window.removeEventListener('keydown', handleKeyPress);
   }, [toggleTimer]);
 
-  const minutes = Math.floor(secondsLeft / 60);
+  const hours = Math.floor(secondsLeft / 3600);
+  const minutes = Math.floor((secondsLeft % 3600) / 60);
   const seconds = secondsLeft % 60;
   const progress = totalSeconds > 0 ? (secondsLeft / totalSeconds) * 100 : 0;
+
+  const displayTime = () => {
+    if (totalSeconds >= 3600) {
+        return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
 
   return (
     <div className="relative w-64 h-64 flex flex-col items-center justify-center">
         <CircularProgress progress={progress} />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
             <div className="relative">
-                <span className="text-6xl font-bold font-mono text-foreground tabular-nums tracking-tighter">
-                    {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+                <span className={`font-bold font-mono text-foreground tabular-nums tracking-tighter ${totalSeconds >= 3600 ? 'text-4xl' : 'text-6xl'}`}>
+                    {displayTime()}
                 </span>
             </div>
             <div className="mt-4 flex items-center gap-4">

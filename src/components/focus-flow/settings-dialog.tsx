@@ -35,21 +35,24 @@ export function SettingsDialog({
   onSave,
   currentSettings,
 }: SettingsDialogProps) {
-  const [duration, setDuration] = useState(currentSettings.duration);
+  const [hours, setHours] = useState(Math.floor(currentSettings.duration / 60));
+  const [minutes, setMinutes] = useState(currentSettings.duration % 60);
   const [blockedApps, setBlockedApps] = useState(currentSettings.blockedApps.join('\n'));
   const [reminderTime, setReminderTime] = useState(currentSettings.reminderTime);
   
   useEffect(() => {
     if (isOpen) {
-      setDuration(currentSettings.duration);
+      setHours(Math.floor(currentSettings.duration / 60));
+      setMinutes(currentSettings.duration % 60);
       setBlockedApps(currentSettings.blockedApps.join('\n'));
       setReminderTime(currentSettings.reminderTime);
     }
   }, [currentSettings, isOpen]);
 
   const handleSave = () => {
+    const totalMinutes = (Number(hours) || 0) * 60 + (Number(minutes) || 0);
     onSave({
-      duration: Number(duration) > 0 ? Number(duration) : 25,
+      duration: totalMinutes > 0 ? totalMinutes : 25,
       blockedApps: blockedApps.split('\n').filter(app => app.trim() !== ''),
       reminderTime,
     });
@@ -66,19 +69,35 @@ export function SettingsDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-6 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="duration" className="text-right">
+           <div className="grid grid-cols-4 items-center gap-4">
+            <Label className="text-right">
               Duration
             </Label>
-            <Input
-              id="duration"
-              type="number"
-              min="1"
-              value={duration}
-              onChange={(e) => setDuration(Number(e.target.value))}
-              className="col-span-3"
-              placeholder="Minutes"
-            />
+            <div className="col-span-3 grid grid-cols-2 gap-2">
+                <div>
+                    <Input
+                      id="hours"
+                      type="number"
+                      min="0"
+                      value={hours}
+                      onChange={(e) => setHours(Number(e.target.value))}
+                      placeholder="Hours"
+                    />
+                     <Label htmlFor="hours" className="text-xs text-muted-foreground pl-1">Hours</Label>
+                </div>
+                 <div>
+                    <Input
+                      id="minutes"
+                      type="number"
+                      min="0"
+                      max="59"
+                      value={minutes}
+                      onChange={(e) => setMinutes(Number(e.target.value))}
+                      placeholder="Minutes"
+                    />
+                    <Label htmlFor="minutes" className="text-xs text-muted-foreground pl-1">Minutes</Label>
+                </div>
+            </div>
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="reminderTime" className="text-right">
