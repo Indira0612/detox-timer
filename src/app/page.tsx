@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Settings, Ban, Bell, Smartphone } from 'lucide-react';
+import { Settings, Ban, Bell, Smartphone, TrendingUp, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Timer } from '@/components/focus-flow/timer';
 import { SettingsDialog } from '@/components/focus-flow/settings-dialog';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { FocusChart } from '@/components/focus-flow/focus-chart';
+
 
 export default function Home() {
   const [duration, setDuration] = useState(25); // in minutes
@@ -66,47 +69,73 @@ export default function Home() {
               <CardTitle className="text-3xl font-headline font-bold text-foreground">FocusFlow</CardTitle>
               <CardDescription className="text-muted-foreground">Your space for deep work.</CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col items-center gap-8 p-6">
+            <CardContent className="flex flex-col items-center gap-6 p-6">
               <Timer initialMinutes={duration} />
-              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card className="bg-card/50">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      Blocked Apps
-                    </CardTitle>
-                    <Ban className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    {blockedApps.length > 0 ? (
-                      <div className="text-sm text-muted-foreground space-y-1">
-                        {blockedApps.slice(0, 2).map((app, index) => (
-                          <div key={index} className="flex items-center gap-2 truncate">
-                            <Smartphone className="h-3 w-3 flex-shrink-0" />
-                            <span className="truncate">{app}</span>
+              
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="overview">Overview</TabsTrigger>
+                  <TabsTrigger value="progress">
+                    <TrendingUp className="h-4 w-4 mr-2" />
+                    Progress
+                  </TabsTrigger>
+                  <TabsTrigger value="rewards">
+                    <Trophy className="h-4 w-4 mr-2" />
+                    Rewards
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="overview" className="mt-4">
+                  <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card className="bg-card/50">
+                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                          Blocked Apps
+                        </CardTitle>
+                        <Ban className="h-4 w-4 text-muted-foreground" />
+                      </CardHeader>
+                      <CardContent>
+                        {blockedApps.length > 0 ? (
+                          <div className="text-sm text-muted-foreground space-y-1">
+                            {blockedApps.slice(0, 2).map((app, index) => (
+                              <div key={index} className="flex items-center gap-2 truncate">
+                                <Smartphone className="h-3 w-3 flex-shrink-0" />
+                                <span className="truncate">{app}</span>
+                              </div>
+                            ))}
+                            {blockedApps.length > 2 && <p className="text-xs pt-1">...and more</p>}
                           </div>
-                        ))}
-                        {blockedApps.length > 2 && <p className="text-xs pt-1">...and more</p>}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">No apps blocked.</p>
-                    )}
-                  </CardContent>
-                </Card>
-                <Card className="bg-card/50">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      Daily Reminder
-                    </CardTitle>
-                    <Bell className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{reminderTime}</div>
-                    <p className="text-xs text-muted-foreground">
-                      Daily nudge to start focusing.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
+                        ) : (
+                          <p className="text-sm text-muted-foreground">No apps blocked.</p>
+                        )}
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-card/50">
+                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                          Daily Reminder
+                        </CardTitle>
+                        <Bell className="h-4 w-4 text-muted-foreground" />
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold">{reminderTime}</div>
+                        <p className="text-xs text-muted-foreground">
+                          Daily nudge to start focusing.
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+                <TabsContent value="progress" className="mt-4">
+                    <FocusChart />
+                </TabsContent>
+                <TabsContent value="rewards" className="mt-4">
+                    <div className="flex flex-col items-center justify-center text-center p-8 bg-card/50 rounded-lg">
+                        <Trophy className="w-12 h-12 text-accent mb-4" />
+                        <h3 className="text-lg font-semibold">Unlock Your First Reward!</h3>
+                        <p className="text-sm text-muted-foreground">Complete a focus session to earn your first badge.</p>
+                    </div>
+                </TabsContent>
+              </Tabs>
             </CardContent>
           </Card>
         </main>

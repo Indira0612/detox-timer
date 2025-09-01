@@ -28,7 +28,7 @@ export function CircularProgress({ progress, strokeWidth = 10, size = 256 }: Cir
                 cy={size / 2}
             />
             <circle
-                className="text-primary drop-shadow-[0_2px_4px_rgba(var(--primary-rgb),0.5)] transition-[stroke-dashoffset] duration-300 ease-linear"
+                className="text-primary drop-shadow-[0_2px_4px_rgba(var(--primary-hsl),0.5)] transition-[stroke-dashoffset] duration-300 ease-linear"
                 stroke="currentColor"
                 strokeWidth={strokeWidth}
                 strokeDasharray={circumference}
@@ -38,7 +38,6 @@ export function CircularProgress({ progress, strokeWidth = 10, size = 256 }: Cir
                 r={radius}
                 cx={size / 2}
                 cy={size / 2}
-                style={{ '--primary-rgb': '22, 143, 143' } as React.CSSProperties}
             />
         </svg>
     );

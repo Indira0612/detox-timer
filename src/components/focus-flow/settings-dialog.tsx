@@ -108,7 +108,7 @@ export function SettingsDialog({
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-          <Button type="submit" onClick={handleSave} className="bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button type="submit" onClick={handleSave}>
             Save Changes
           </Button>
         </DialogFooter>
